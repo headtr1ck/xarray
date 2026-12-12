@@ -78,11 +78,6 @@ Bug Fixes
   they had size 1 along them, without broadcasting their data against the
   weights (:issue:`7027`, :issue:`8679`, :pull:`11895`).
   By `Michael Niklas <https://github.com/headtr1ck>`_.
-- String accessor methods on dask arrays no longer truncate their results to a
-  single character or to the width of the first chunk. With dask, their string
-  results are now variable-width ``StringDType`` strings (objects for bytes),
-  and the computed dtype matches the dtype of the dask array (:pull:`12003`).
-  By `Michael Niklas <https://github.com/headtr1ck>`_.
 - :py:meth:`DataArray.curvefit` and :py:meth:`Dataset.curvefit` now convert
   datetime and cftime coordinates to numbers the same way as :py:meth:`DataArray.polyfit`.
   Before, the fitted coefficients depended on the resolution of a ``datetime64``
@@ -109,6 +104,11 @@ Bug Fixes
   tuple indexer, e.g. ``da[("b", [0, 1, 0]),] += 1``, now works like indexing with
   the same key, instead of raising a ``ValueError`` from NumPy (:issue:`10387`, :pull:`11892`).
   By `Oke Iyanuoluwa <https://github.com/Iyanuoluwa007>`_.
+- String accessor methods on dask arrays no longer truncate their results to a
+  single character or to the width of the first chunk. With dask, their string
+  results are now variable-width ``StringDType`` strings (objects for bytes),
+  and the computed dtype matches the dtype of the dask array (:pull:`12003`).
+  By `Michael Niklas <https://github.com/headtr1ck>`_.
 
 
 Documentation
